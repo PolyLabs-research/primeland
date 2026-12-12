@@ -1,0 +1,2 @@
+bits,products,opened,hits,kept,direct_ns,direct_scan_ns,vs_direct_ns,vs_direct_ns_low,vs_direct_ns_high,vs_direct_pct,vs_direct_pct_low,vs_direct_pct_high,all_ns,all_scan_ns,vs_all_ns,vs_all_ns_low,vs_all_ns_high,vs_all_pct,vs_all_pct_low,vs_all_pct_high,chosen_ns,chosen_scan_ns
+86,8192,1826,11,5,2163466.707194,0.000000,-13072.404053,-26071.525635,-942.441854,-0.604234,-1.178925,-0.043940,2166453.548665,4065.850708,-10085.562581,-22539.809774,1439.272298,-0.465533,-1.048942,0.065846,2176539.111247,985.065430

@@ -1,0 +1,9 @@
+# Complete timing with a duplicate control
+
+After the first live test, the 86-bit incremental advantage over direct FLINT was much smaller than the observed timing difference, and the signs opposed each other. We are following up that discrepancy. Keep the frozen advice and the same complete calls. Preserve the first live result.
+
+Use 128 fresh blocks of 1,024 ordinary 86-bit products. Run each of four routes once per block, using the identical list in identical order. Two routes run exactly the same direct FLINT function. The other routes always scan or follow the table. Balance each route across all four positions on each core using a new shuffled order and cyclic shifts for each group of four blocks. Each of eight pinned workers handles 16 blocks. This comparison increases the number of distinct products sixteenfold. It also changes the timing order. Do not pool it with the first test.
+
+Primary comparisons are the average of the two direct times minus the table time, always scanning minus the table time, and first direct control minus second direct control. Report 40,000 paired bootstrap replicates with 95% intervals adjusted across the three contrasts. Resample matched four-block groups within each core. Call the table faster in live use only if both live savings have positive adjusted lower bounds. The duplicate contrast measures noise on this run. There is no assumption that it explains the first result.
+
+As a diagnostic also use the scan times on these same products and independently time direct and checking calls for every window hit. This re-estimates the incremental comparison on the new draw, holding common work fixed. Report descriptive intervals. All answers must match the generated factors. Check that these products are disjoint from all previous 86-bit inputs in this study and verify actions and divisors from their labels.

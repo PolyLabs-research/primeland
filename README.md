@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Can the product tell us when to search?
+
+The [six-window forecast](routing/README.md) predicted **15,659 early hits** on 3,670,016 ordinary products of equally wide primes. We observed **15,687**. The [continuous model](routing/mathematics.md) gives a leading hit rate of about 4,573 × 2^(−B/4) for these schedules at product width B. Each additional four bits roughly halves the expected coverage.
+
+At 86 bits the rule searched 22% of products and kept 36% of early hits. Taking the largest products alone kept almost as many. The small saving estimated after cancelling shared work disappeared in both complete timing tests. On 131,072 new products the rule cost 0.27% more CPU than always scanning. [Chart](routing/routing.png) · [Reproduction](routing/reproduce.md)
+
 ## How much does a missed window cost?
 
 [Two timing studies](handoff/README.md) on **593,920 distinct synthetic products** checked where faster masks save time on the complete answer. For ordinary inputs the largest measured gains were **15.84% at 46 bits** and **15.54% at 48 bits**. At 128 bits the scan used 22.56% less CPU, but all 256 ordinary products required fallback and the complete savings were inconclusive.
@@ -188,7 +194,7 @@ Storing the shortest individual repeats saved 0.089% of the nonconstant entries 
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The [grid decision study](decision/reproduce.md) also needs python-flint and a C++17 compiler on Linux. The [fallback checks](handoff/reproduce.md) use python-flint and NumPy. Repeating the original multi-window timings requires a separate source archive. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The [grid decision study](decision/reproduce.md) also needs python-flint and a C++17 compiler on Linux. The [fallback](handoff/reproduce.md) and [routing](routing/reproduce.md) checks use python-flint and NumPy. Repeating the original multi-window timings requires a separate source archive. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -271,6 +277,12 @@ Run from this directory with Python 3.10 or later. The plots use NumPy and Matpl
     OPENBLAS_NUM_THREADS=1 python3 -B handoff/sparse_score.py --check
     python3 -B handoff/explorer.py --check
     python3 -B handoff/plot.py
+    python3 -B routing/audit.py --check
+    OPENBLAS_NUM_THREADS=1 python3 -B routing/report.py --check
+    python3 -B routing/law.py --check
+    python3 -B routing/contributions.py --check
+    OPENBLAS_NUM_THREADS=1 python3 -B routing/confirmation.py --check --verify
+    python3 -B routing/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

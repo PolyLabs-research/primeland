@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Can the pattern choose a faster map?
+
+The [automatic selector](choose/README.md) chose the fastest measured block width on **68 of 75 new grids** and was within 5% on 74. The count agreed with a complete scan on every grid. After charging the same cost for identical width choices, it saved 1.58% over always using 1,024 steps and 0.94% over choosing by size band. These are small gains on the tested processor. [See the comparison](choose/choices.png) or [try the selector](choose/README.md#use-or-reproduce).
+
 ## How much does the prime ratio explain?
 
 In the [ratio study](ratio/README.md), the closest pair needed fewer individual checks and achieved a larger speedup than the widest pair in all 12 sets matched by grid size. Yet only one set lined up by workload at all five ratios. A [calculation that keeps the longer cycle](ratio/mathematics.md) predicts the exceptions using only the survivor total at the smaller prime.
@@ -162,6 +166,10 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B scale/plot.py
     python3 -B ratio/run.py
     python3 -B ratio/plot.py
+    python3 -B choose/run.py
+    python3 -B choose/follow.py
+    python3 -B choose/contrast.py
+    python3 -B choose/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

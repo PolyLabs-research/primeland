@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Where do extreme windows occur?
+
+The [dense and sparse window study](tails/README.md) finds that unusually crowded or empty stretches become much rarer when the window spans a complete prime cycle. Yet their locations are partly predictable. With H = pq and p < q, we scored windows of width p using only the longer cycle at q.
+
+On 72 fresh patterns, selecting about 1% of starts per tail caught 12.17% of sparse windows and 11.87% of dense ones. Fewer than 0.5% of the selected starts qualified. These figures describe extremes of the midpoint map. [See the chart](tails/tails.png).
+
 ## Jump to any window
 
 The [window study and query tool](windows/README.md) count weights in a chosen interval without building the preceding list. With two comparable primes near a billion in product, looking up 64 survivors averaged 42 times faster than scanning, including setup. For 64 raw positions, scanning was faster. [See the comparison](windows/windows.png).
@@ -130,6 +136,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B speed/plot.py
     python3 -B windows/run.py
     python3 -B windows/plot.py
+    OMP_NUM_THREADS=16 python3 -B tails/run.py --full
+    python3 -B tails/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

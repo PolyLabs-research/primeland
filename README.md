@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Which windows can we safely skip?
+
+The [two-cycle study](alignment/README.md) gives a [bound](alignment/bound.md) on how far counts can move within a group of neighbouring windows. Across 72 fresh grids, it certified **99.62% of starts** clear of both extremes. Checking the rest matched the complete scan on every grid. Near a grid size of ten billion the exact count took 3.00 seconds against 5.55 seconds on the timed prime pair. Scanning was faster at the two smaller sizes. [See the comparison](alignment/bound.png).
+
+For a faster search that allows misses, ranking groups and selecting roughly 1% of starts per side found 99.86% of sparse and 99.89% of dense windows. Independently shuffled cycles also gave high capture. This is a way to search a known midpoint map. Its value for recovering unknown factors remains open.
+
 ## Where do extreme windows occur?
 
 The [dense and sparse window study](tails/README.md) finds that unusually crowded or empty stretches become much rarer when the window spans a complete prime cycle. Yet their locations are partly predictable. With H = pq and p < q, we scored windows of width p using only the longer cycle at q.
@@ -138,6 +144,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B windows/plot.py
     OMP_NUM_THREADS=16 python3 -B tails/run.py --full
     python3 -B tails/plot.py
+    OMP_NUM_THREADS=12 python3 -B alignment/run.py
+    python3 -B alignment/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

@@ -1,0 +1,3 @@
+# Does capture require the arithmetic order of the cycles?
+
+Follow-up chosen after seeing the main results, before running this control. In the smallest size band, permute the p and q masks independently, three times per grid. Hold their lengths and numbers of permitted positions fixed, use the same cutoffs and budgets, and repeat the full experiment. Compare pooled capture for 32 groups with the real cycles on this band. If the method still catches most events this would support an explanation based on the overlap of neighbouring windows. These permutations retain both periods. They cannot isolate the separate contributions of periodicity, averaging and shared positions.

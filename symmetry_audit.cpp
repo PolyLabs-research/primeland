@@ -20,7 +20,7 @@ struct Check {
     vector<tuple<int,int,int,int>> exceptions;
 };
 
-Check scan(int m, const vector<int>& ps) {
+Check scan(int m, const vector<int>& ps, int required_ns=0) {
     const int chunks=(m+63)/64;
     vector<vector<Masks>> tables;
     for(int p:ps) {
@@ -53,6 +53,7 @@ Check scan(int m, const vector<int>& ps) {
             masks[j]=&tables[j][n%ps[j]];
             if(!masks[j]->square) ns*=ps[j];
         }
+        if(required_ns && ns!=required_ns) continue;
         int length=0;
         for(int block=0;block<chunks;block++) {
             Bits live=~Bits(0), low=0, mid=0, high=0;
@@ -87,6 +88,7 @@ Check scan(int m, const vector<int>& ps) {
     return result;
 }
 
+#ifndef FIXED_STUDY
 int main() {
 #ifdef NDEBUG
 #error Assertions must be enabled
@@ -120,3 +122,4 @@ int main() {
             cout<<"E,"<<m<<','<<b<<','<<n<<','<<l<<','<<d<<'\n';
     }
 }
+#endif

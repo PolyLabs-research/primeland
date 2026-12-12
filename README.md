@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The [formula](proof.md) gives a proven upper bound for all odd moduli. Equality remains open in general.
 
+## A bound for large effective moduli
+
+The [new proof draft](rank.md) gives a sufficient bound of 10^160 for a full-length example at every nonconstant square and nonsquare choice. Measure size after replacing each nonsquare prime power by its prime. For squarefree moduli the size is unchanged. This leaves a finite but very large range of effective choices to settle. The argument is open to review.
+
+In the [fixed-component experiment](fixed.md), all 1,141 combinations had a full-length example. [See how the wave changes](rank.png) when the product stays at 278 and two primes are added in turn.
+
 ## When do patterns repeat early?
 
 [The symmetry study](symmetry.md) covers 6,431,524 lists. Keeping the product at 278, the map at 55 uses its whole list. Adding 7 makes the two halves identical. Adding 13 removes that repeat. [See the three maps](symmetry.png).
@@ -72,11 +78,11 @@ At 15,015, changing the square status of one prime at a time from the all-square
 
 We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
 
-The remaining question is how to prove the necessary periods are attained without a new finite check for each set of primes.
+The remaining question is how to bring the analytic bound within reach of the finite checks.
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. The symmetry census also needs g++ with C++17 and OpenMP. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. The symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -92,6 +98,11 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     sha256sum -c symmetry-plan.sha256
     OMP_NUM_THREADS=10 python3 -B symmetry.py
     python3 -B symmetry_harmonics.py
+    sha256sum -c fixed-plan.sha256
+    OMP_NUM_THREADS=10 python3 -B fixed.py
+    python3 -B rank_check.py
+    python3 -B rank_constants.py
+    python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py
     python3 -B plot_overlap.py

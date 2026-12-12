@@ -1,0 +1,5 @@
+# Fixed square component study
+
+Hold one square component at p = 5, 7, 11 or 13. Let Q consist of zero to four other distinct primes from 5 through 43, with Q ≤ 20,000. Include single nonsquare primes up to 503 as a separate extension. At each (p,Q) scan all invertible product remainders square at p and nonsquare at every q dividing Q. Compare each child to each parent obtained by removing one q and reducing the product remainder. Record early repeats, their creation and loss, and whether every choice has at least one full-length list. Verify with two constructions. The previous symmetry study overlaps the core panel. This is a targeted extension, not an independent replication.
+
+Test a new analytic approach alongside this scan. Measure the first harmonic in survivor order using the difference between the marker and survivor distributions in raw order. Bound the change caused by the transformation to survivor ranks, exploiting the common nonsquare factors. A full-length example requires only one nonzero first harmonic per choice. An early repeat forces a zero first harmonic. A zero alone does not prove a repeat.

@@ -63,7 +63,7 @@ The [proof](harmonics.md) measures selected points on a circle at frequencies 1,
 * **With Q fixed**, the fraction of early repeats tends to zero as S grows. Eventually the only possible numbers of identical blocks are 1, 2, 4, 8 and 16. An odd list length then guarantees the full period.
 * **With Q allowed to grow**, for any fixed δ > 0 and sufficiently large H, at least one full-length example exists whenever S ≥ H^δ. This concerns existence within a prescribed square and nonsquare choice.
 
-These results were derived after designing the scan. Their proofs do not rely on the outcome of the scan. The example with 278 keeps S = 11 fixed and varies Q, precisely the direction that needs more work. A next test is to hold one varying square component fixed and study which intersections of the other survivor sets can make the marked positions repeat.
+These results were derived after designing the scan. Their proofs do not rely on the outcome of the scan. The example with 278 keeps S = 11 fixed and varies Q, precisely the direction that needs more work. The [follow-up](fixed.md) holds one varying square component fixed and tests the effect of adding nonsquare primes.
 
 ## Verification
 

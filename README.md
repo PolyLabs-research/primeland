@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## How much does a missed window cost?
+
+[Two timing studies](handoff/README.md) on **593,920 distinct synthetic products** checked where faster masks save time on the complete answer. For ordinary inputs the largest measured gains were **15.84% at 46 bits** and **15.54% at 48 bits**. At 128 bits the scan used 22.56% less CPU, but all 256 ordinary products required fallback and the complete savings were inconclusive.
+
+A second test at 128 bits started with deliberately close pairs. The saving was **6.02%** with all pairs close, **1.20%** with one ordinary draw in 1,024 and **0.62%** with one in 512. The stopping points were identical in both implementations. [Chart](handoff/handoff.png) · [Offline explorer](handoff/rare-misses.html) · [Reproduction](handoff/reproduce.md)
+
 ## Can we use the interaction to choose a faster grid?
 
 Across [two trials on 262,144 held-out products](decision/README.md), choosing the last two filters separately for each input cost more CPU than it saved. Adding the interaction estimate to the density rule gave no consistent reduction in the number of square tests.
@@ -182,7 +188,7 @@ Storing the shortest individual repeats saved 0.089% of the nonconstant entries 
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The [grid decision study](decision/reproduce.md) also needs python-flint and a C++17 compiler on Linux. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The [grid decision study](decision/reproduce.md) also needs python-flint and a C++17 compiler on Linux. The [fallback checks](handoff/reproduce.md) use python-flint and NumPy. Repeating the original multi-window timings requires a separate source archive. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -258,6 +264,13 @@ Run from this directory with Python 3.10 or later. The plots use NumPy and Matpl
     OPENBLAS_NUM_THREADS=1 python3 -B decision/replica.py
     python3 -B decision/transfer.py
     python3 -B decision/plot.py
+    python3 -B handoff/verify.py
+    python3 -B handoff/sparse.py
+    python3 -B handoff/overlap.py
+    OPENBLAS_NUM_THREADS=1 python3 -B handoff/score.py --check
+    OPENBLAS_NUM_THREADS=1 python3 -B handoff/sparse_score.py --check
+    python3 -B handoff/explorer.py --check
+    python3 -B handoff/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

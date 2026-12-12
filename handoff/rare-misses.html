@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeland · The cost of rare misses</title>
+<style>
+:root{color-scheme:light dark;--ink:#15384b;--sub:#506676;--paper:#fafbf9;--line:#d3dddf;--teal:#006e68;--rust:#b74821;--soft:#e5efec}
+@media(prefers-color-scheme:dark){:root{--ink:#e1eded;--sub:#b3c7cc;--paper:#10232c;--line:#37515b;--teal:#62d7bf;--rust:#f9a686;--soft:#203d42}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,780px);margin:auto;padding:clamp(16px,4vw,40px)}
+header{font-size:.78rem;letter-spacing:.12em;font-weight:650;color:var(--teal)}
+h1{font:normal clamp(1.88rem,5vw,2.6rem)/1.1 Georgia,serif;margin:12px 0}
+p{margin:10px 0;color:var(--sub)}
+form,section{display:grid;grid-template-columns:1fr 2fr;column-gap:24px;row-gap:8px}
+form{border-block:1px solid var(--line);padding:12px 0;margin:18px 0 12px;align-items:center}
+label{display:block;font-size:.92rem}
+select,input{width:100%;font:inherit;color:inherit;min-height:44px;accent-color:var(--teal);margin:0}
+select{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+b,output,section{font-variant-numeric:tabular-nums}
+output{display:block;font-weight:600}
+#plot{display:block;width:100%;height:230px;overflow:visible;color:var(--sub);font-size:13px;touch-action:pan-y}
+#plot .point{cursor:pointer}
+#plot circle{transition: r .13s}
+@media(prefers-reduced-motion:reduce){#plot circle{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.87rem;color:var(--sub)}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;vertical-align:middle;margin-right:6px;content:"";background:var(--teal);width:10px;height:10px;border-radius:50%}
+.legend span:last-child:before{background:var(--rust);height:3px;width:20px;border-radius:0}
+section{border-block:1px solid var(--line);padding:14px 0}
+strong{display:block;font-size:1.4rem;font-weight:550;letter-spacing:-.03em}
+small{color:var(--sub);font-size:.87rem}
+#detail{grid-column:1/-1;color:var(--sub);font-size:.92rem}
+footer{margin-top:18px;font-size:.88rem;color:var(--sub)}
+@media(max-width:520px){form,section{grid-template-columns:1fr 1.48fr;column-gap:12px}main{padding:16px} .legend{gap:4px 10px}}
+@media(max-width:355px){form,section{grid-template-columns:1fr}}
+</style>
+<main>
+<header>POLYLABS RESEARCH &nbsp; / &nbsp; PRIMELAND</header>
+<h1>The cost of rare misses</h1>
+<p>Close prime pairs finish in the first search window. Replace a few with ordinary pairs and see how much of the saving from shifting masks survives the cost of finishing the search.</p>
+<form>
+<label>Product width
+<select id="bits"><option value="80">80 bits</option><option value="128" selected>128 bits</option></select>
+</label>
+<label>Ordinary pairs <output id="share" for="k"></output>
+<input type="range" aria-label="Number of ordinary pairs" id="k" min="0" max="4" step="1" value="2">
+</label>
+</form>
+<div class="legend"><span>Measured CPU saving</span><span>Prediction</span></div>
+<svg id="plot" role="img" aria-label="Complete CPU saving by number of ordinary pairs" xmlns="http://www.w3.org/2000/svg"></svg>
+<section aria-live="polite">
+<div><small>Predicted</small><strong id="guess"></strong></div>
+<div><small>Measured</small><strong id="actual"></strong><small id="interval"></small></div>
+<div id="detail"></div>
+</section>
+<footer>
+<p>The prediction mixes the original mean times for ordinary and close pairs, keeping finishing costs equal between scanners. Each point comes from a separate timing comparison on the new sample. The whiskers show adjusted 95% intervals. The dashed line marks 1% savings.</p>
+<p>All products are synthetic. Each width uses 192 blocks on one Ryzen AI Max+ 395. The same close pairs appear in several mixes. A miss sends the product to the FLINT maths library for factorisation.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const data={"80":{"ordinary":[2641348.74826385,2572.2949217999994],"close":[3155.31762695,283.793457],"n":192,"points":{"0":[8.7277731,8.2768289,9.0988164,0.0,3194.0642904,2915.2936062],"1":[1.9378175,1.3247081,2.5558131,0.515408,17203.3710124,16870.0010715],"2":[1.1316087,0.7126817,1.5653022,1.0362413,31396.3446181,31041.0608588],"4":[0.5881153,0.1419108,1.0397263,2.077908,59472.3597955,59122.59375]}},"128":{"ordinary":[19450274.9231771,2565.640625],"close":[4698.45117185,248.37109370000007],"n":2048,"points":{"0":[6.0155783,5.8494602,6.1800031,0.0,4748.639267,4462.9811541],"1":[1.906118,1.7265814,2.0877433,0.0488281,14977.9987971,14692.5004628],"2":[1.1983462,1.0234767,1.3742738,0.0976562,24947.0915565,24648.1390381],"4":[0.6208601,0.4641378,0.7702772,0.1953125,44995.7046509,44716.3442713]}}};
+const el=id=>document.getElementById(id);
+const svg=el('plot'), widthBox=el('bits'), range=el('k');
+const pct=x=>x.toFixed(2)+'%';
+const count=x=>x.toLocaleString('en-GB');
+function render(){
+  const width=widthBox.value, d=data[width], k=Number(range.value), m=d.points[k];
+  const predict=i=>{
+    const mix=j=>d.close[j]*(1-i/d.n)+d.ordinary[j]*i/d.n;
+    return 100*mix(1)/mix(0);
+  };
+  el('share').textContent=k+' in '+count(d.n)+' ('+(100*k/d.n).toFixed(3)+'%)';
+  range.setAttribute('aria-valuetext',el('share').textContent);
+  el('guess').textContent=pct(predict(k));
+  el('actual').textContent=m?pct(m[0]):'Untested';
+  el('interval').textContent=m?pct(m[1])+' to '+pct(m[2]):'';
+  el('detail').textContent=m?'Mean CPU per product fell from '+(m[4]/1000).toFixed(2)+' to '+(m[5]/1000).toFixed(2)+' µs. '+m[3].toFixed(3)+'% needed fallback.':'Only the prediction is available for three replacements.';
+  const W=svg.clientWidth, H=svg.clientHeight, L=41,R=W-19,T=15,B=H-52;
+  if(W<150) return;
+  const x=i=>L+i*(R-L)/4,y=v=>B-v*(B-T)/10;
+  svg.replaceChildren();
+  function add(tag,attrs,text){
+    const n=document.createElementNS(svg.namespaceURI,tag);
+    for(const [a,v] of Object.entries(attrs))n.setAttribute(a,v);
+    if(text!==undefined)n.textContent=text;
+    svg.append(n);
+    return n;
+  }
+  const line=(x1,y1,x2,y2,stroke,extra={})=>add('line',{x1,y1,x2,y2,stroke,...extra});
+  const label=(x,y,v,anchor='middle')=>add('text',{x,y,'text-anchor':anchor,fill:'currentColor'},v);
+  add('title',{},width+' bits. '+Object.entries(d.points).map(([i,p])=>i+' ordinary, '+pct(p[0])+' saved').join('. '));
+  add('rect',{x:x(k)-10,y:T,width:20,height:B-T,rx:5,fill:'var(--soft)'});
+  for(let j=0;j<=10;j+=2){
+    line(L,y(j),R,y(j),'var(--line)');
+    label(L-7,y(j)+4,j+'%','end');
+  }
+  line(L,y(1),R,y(1),'currentColor',{'stroke-dasharray':'4 5'});
+  for(let j=0;j<=4;++j) label(x(j),B+20,j);
+  label((L+R)/2,H-5,'Ordinary pairs per '+count(d.n)+' products');
+  add('polyline',{fill:'none',stroke:'var(--rust)','stroke-width':2.4,
+    points:Array.from({length:201},(_,j)=>x(j/50)+','+y(predict(j/50))).join(' ')});
+  if(!m) add('circle',{cx:x(k),cy:y(predict(k)),r:4,fill:'var(--rust)'});
+  for(const [key,p] of Object.entries(d.points)){
+    const pos=x(+key),col='var(--teal)';
+    line(pos,y(p[1]),pos,y(p[2]),col,{'stroke-width':2});
+    for(const v of [p[1],p[2]])line(pos-4,y(v),pos+4,y(v),col);
+    add('circle',{cx:pos,cy:y(p[0]),r:k===+key?6:4,fill:col});
+    const target=add('rect',{x:pos-22,y:y(p[0])-22,width:44,height:44,fill:'transparent',class:'point'});
+    target.onclick=()=>{range.value=key;render()};
+  }
+}
+widthBox.addEventListener('change',render);
+range.addEventListener('input',render);
+new ResizeObserver(render).observe(svg);
+render();
+</script>
+</html>

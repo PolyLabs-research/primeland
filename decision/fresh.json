@@ -1,0 +1,58 @@
+{
+ "40A": {
+  "hits": 30465,
+  "observations": "6ce1520661062eb38f8ad0086185fb965c02a5f6f0334fb66bd90da5820c56be",
+  "products": "c9c441cf1f46874c62188bf2b914650fe5a6f1ad75f868a8ee9b90433f7bf97b",
+  "tests": [
+   75149,
+   72209,
+   72525,
+   72251,
+   73379,
+   31046
+  ],
+  "truth": "7487fed589edc1b3cdbd1f59ae2631750b74a4e97612771cfad7c81abab7e30c"
+ },
+ "40B": {
+  "hits": 30504,
+  "observations": "98d0169998cd53f264a76a8c70adee5b673f595650cf9c6333bf246233d8b1e6",
+  "products": "f4579d20533b6855b32a8d7cff49206661ef5ec84d80ed67f3142a53f3d82a8b",
+  "tests": [
+   74250,
+   71551,
+   71780,
+   71536,
+   72469,
+   31070
+  ],
+  "truth": "0d2662e239067b4acd8ef677862f3d0af0bd2a5f0648e3399783825a129697f0"
+ },
+ "48A": {
+  "hits": 11008,
+  "observations": "c513d4ef8a96eabe67659a1ac7afeb18d33acdb437ee4d74346ee7959307e919",
+  "products": "a19ca67f1b2ce8426ed5165bb3c595dceabd6cc869f8f0a3befe7eeaf88f8826",
+  "tests": [
+   133697,
+   126092,
+   126120,
+   126077,
+   127292,
+   12785
+  ],
+  "truth": "0c7df69363f8553a9cb0d374a9afca4f2ad370c96d5b66aeac8c62c7b90b3c57"
+ },
+ "48B": {
+  "hits": 10883,
+  "observations": "b62aa6baa5f9df892a7227db7e30184b1896dfe80e33b7aa7b572eb5efaa5f29",
+  "products": "fb5682d97a0deeaff3c7492becb1ee11155981c5b2a3afe3ecd931bb0bee0fe5",
+  "tests": [
+   134441,
+   126235,
+   126213,
+   126218,
+   127434,
+   12724
+  ],
+  "truth": "5fc4141e8424c6ca8970fd398778f283219ff5c66a7ada9203022e868fdbdff5"
+ }
+}

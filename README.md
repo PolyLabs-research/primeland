@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Can we use the interaction to choose a faster grid?
+
+Across [two trials on 262,144 held-out products](decision/README.md), choosing the last two filters separately for each input cost more CPU than it saved. Adding the interaction estimate to the density rule gave no consistent reduction in the number of square tests.
+
+Keeping the grid fixed and advancing its short masks with shifts saved **14.15% of complete CPU time at 40 bits and 2.78% at 48 bits** in the first-window experiment including fallback. In a separate test of the earlier multi-window solver the savings were **9.35% and 15.45%**. The change preserved every stopping point. These are small generated products on one processor. [Chart](decision/decision.png) · [Reproduction](decision/reproduce.md)
+
 ## What carries the interaction between prime cycles?
 
 The [interaction map](interaction/README.md) groups pairs of distances in the same ratio. On 1,536 unseen pairs of primes the simplest 1,260 ratios explained **60.0%** of the squared interaction around zero. A [derivation](interaction/mathematics.md) gives a logarithmic law for the squared weights and a way to choose the number of terms before computing either mask. [See the maps](interaction/interaction.png) or [save the interactive explorer](interaction/prime-interaction.html) and open it locally.
@@ -176,7 +182,7 @@ Storing the shortest individual repeats saved 0.089% of the nonconstant entries 
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. The plots use NumPy and Matplotlib. The interaction report uses NumPy for its matrix fit. The [grid decision study](decision/reproduce.md) also needs python-flint and a C++17 compiler on Linux. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -246,6 +252,12 @@ Run from this directory with Python 3.10 or later. The plots use NumPy and Matpl
     python3 -B interaction/timing.py
     python3 -B interaction/explorer.py --check
     python3 -B interaction/plot.py
+    python3 -B decision/train.py
+    python3 -B decision/verify.py --full
+    OPENBLAS_NUM_THREADS=1 python3 -B decision/scores.py --check
+    OPENBLAS_NUM_THREADS=1 python3 -B decision/replica.py
+    python3 -B decision/transfer.py
+    python3 -B decision/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

@@ -1,0 +1,12 @@
+{
+ "40": {
+  "all_fits_ns": 14912144,
+  "audit_ns": 21196878
+ },
+ "48": {
+  "all_fits_ns": 14045256,
+  "audit_ns": 49754594
+ },
+ "grid_build_ns": 6213007,
+ "mask_build_ns": 2411285
+}

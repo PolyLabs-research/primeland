@@ -1,5 +1,9 @@
 # Primeland · Which base makes the rows line up?
 
+> **Publication update · 12 December 2026**
+>
+> Further Primeland research will remain private. This repository preserves the work published up to this date.
+
 PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.md) · [Data](bounds.csv)
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.

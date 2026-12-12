@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## How far can we measure the spread?
+
+We counted the [complete histogram at ten trillion positions](limits/README.md#a-complete-count-at-ten-trillion-positions) in 54–59 seconds on 16 workers. The [chunk size sweep](limits/limits.png) found little reason to move beyond 3,072 phases. A separate [exact calculation](limits/mathematics.md) gave the mean and variance at **one quadrillion positions in 6.64 seconds** on one thread.
+
+Keeping the longer prime cycle intact reduced mean absolute percentage error in predicted variance from **14.98% to 0.118% on 70 further inputs**. It beat shuffling both cycles every time in that comparison. [See the two models and their limits](limits/README.md#the-stronger-lead-for-primeland).
+
 ## Should each worker learn a chunk size?
 
 [Choosing the chunk size during the run](adaptive/README.md) saved **7.36% with 16 workers** and **3.75% with eight** against the faster published schedule on two grids near a trillion starts each. Only the larger pool cleared 5%. Asking for 3,072 phases and shortening the last chunks came within 1.2% of learning in both pools in a separate head-to-head check. All histograms matched. [See the timings](adaptive/adaptive.png) or [try the counter](adaptive/README.md#use-the-counter).
@@ -207,6 +213,9 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B workers/plot.py
     python3 -B adaptive/check.py
     python3 -B adaptive/plot.py
+    python3 -B limits/check.py
+    python3 -B limits/plot.py
+    python3 -B limits/spread.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

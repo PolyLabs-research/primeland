@@ -2,13 +2,15 @@
 
 PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.md) · [Data](bounds.csv)
 
-**We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The [formula](proof.md) gives a proven upper bound for all odd moduli. Equality remains open in general.
+**We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
-## A bound for large effective moduli
+## How the two parts fit together
 
-The [latest proof draft](tightening.md) lowers the sufficient cutoff from 10^160 to **10,000,000,000**. For each nonconstant choice of which prime factors see a square or a nonsquare, it guarantees at least one product remainder whose list needs its entire length above that effective size. The proof uses a short [rational calculation](tightening.py) and is open to review.
+The [centred rank argument](tightening.md) covers effective moduli from ten billion upwards. Measure effective size by keeping a prime power in full when the product is a square modulo that prime and counting only the prime otherwise. This handles arbitrarily high powers on either side.
 
-Measure effective size by keeping the full prime power at a square choice and replacing each nonsquare prime power by its prime. For odd squarefree moduli this leaves the size unchanged, so the result gives the common repeat formula from ten billion upwards. Smaller effective choices still need a general argument or separate checks.
+Below ten billion, individual estimates left **316,563 choices** at 123,925 distinct effective moduli for direct verification. Every choice had a product remainder whose list needed its entire length. A second implementation checked all the examples by counting ordered pairs. [See the map](closure/map.png), [download the witnesses](closure/witnesses.txt.gz) or [reproduce the proof](closure/README.md#reproduce).
+
+The distinction between one list and a whole family matters. At modulus 105, products 31 and 19 give lists of length 18 with shortest repeats 6 and 18 respectively. The least width that works for every coprime product at 105 is 144.
 
 In the [fixed-component experiment](fixed.md), all 1,141 combinations had a full-length example. [See how the wave changes](rank.png) when the product stays at 278 and two primes are added in turn.
 
@@ -16,9 +18,9 @@ In the [fixed-component experiment](fixed.md), all 1,141 combinations had a full
 
 [The symmetry study](symmetry.md) covers 6,431,524 lists. Keeping the product at 278, the map at 55 uses its whole list. Adding 7 makes the two halves identical. Adding 13 removes that repeat. [See the three maps](symmetry.png).
 
-The [harmonic argument](harmonics.md) proves that early repeats become rare when the primes with nonsquare products stay fixed and the square components grow. It also gives a sufficient condition for a full-length example when both sides grow. The general common-width question remains open.
+The [harmonic argument](harmonics.md) proves that early repeats become rare when the primes with nonsquare products stay fixed and the square components grow. It also gives a sufficient condition for a full-length example when both sides grow.
 
-## Proven cases
+## Earlier proofs for special cases
 
 * **Every product of powers of 3, 5, 7, 11 and 13.** The [proof through 13](overlap.md) allows any of these primes to be absent. The [earlier proof through 11](mixed-case.md) gives the circle argument. The extension groups components together and checks [2,049 finite cases](overlap_cases.csv).
 * **Any odd prime power**, alone or multiplied by 3 or 9, is covered by the [basic proof](proof.md).
@@ -80,11 +82,11 @@ At 15,015, changing the square status of one prime at a time from the all-square
 
 We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
 
-The next question is which effective choices below ten billion can already be settled by their own tighter estimates.
+One question remains about individual lists. Can we predict which products give a shorter repeat before constructing the list? The [eight retries](closure/retries.csv) show where reducing the weights to two colours can hide a difference.
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. The symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. The finite proof, symmetry and fixed-component studies also need g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -106,6 +108,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B rank_constants.py
     python3 -B tightening.py
     python3 -B tightening_check.py
+    OMP_NUM_THREADS=12 python3 -B closure/run.py
+    python3 -B closure/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

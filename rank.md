@@ -2,7 +2,7 @@
 
 **Proof draft for review.** This extends the [harmonic argument](harmonics.md) to the case of a small fixed square component and a growing nonsquare product. It concerns the [midpoint weights](proof.md) only.
 
-The [centred argument](tightening.md) now gives a sufficient bound of 10^10. This page records the original derivation.
+The [centred argument](tightening.md) now gives a sufficient bound of 10^10. The [finite verification](closure/README.md) covers the remaining interval. This page records the original derivation.
 
 ## Statement
 

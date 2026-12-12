@@ -10,7 +10,7 @@ Take an odd modulus and prescribe, at each of its prime factors, whether the inv
 
 For squarefree moduli, H is the original modulus for every choice. Thus for every odd squarefree modulus at least ten billion, the least common repeat equals the [predicted bound](proof.md). Repeated prime factors need more care. An arbitrarily large original modulus may have a small H when a high power lies on the nonsquare side.
 
-This is a sufficient cutoff. We do not claim a failure just below it, nor do we claim to have checked every smaller case. Only the existence of a full-length example is at issue. Individual lists can repeat early.
+This is a sufficient cutoff. The subsequent [finite verification](closure/README.md) uses the estimates below to cover all smaller choices. Only the existence of a full-length example is at issue. Individual lists can repeat early.
 
 ## 1. Centre the change of coordinates
 

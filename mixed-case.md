@@ -2,7 +2,7 @@
 
 **Theorem.** For M = 3^a · 5^b · 7^c · 11^d with nonnegative integer exponents and M > 1, the smallest common repeat R(M) equals the [predicted bound U(M)](proof.md). There is no limit on the exponents. This is a proof with a finite computation.
 
-**General reduction.** Fix any finite set of odd primes. The conjecture for *all* exponents on those primes reduces to finitely many cases. The number of cases depends on the primes. This leaves open a uniform proof for arbitrary primes.
+**General reduction.** Fix any finite set of odd primes. The conjecture for *all* exponents on those primes reduces to finitely many cases. The number of cases depends on the primes. The later [general proof draft](closure/README.md) addresses arbitrary primes.
 
 The [extension through 13](overlap.md) handles shared factors in the nonsquare counts and groups components to reduce the finite work.
 

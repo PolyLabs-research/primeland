@@ -1,0 +1,67 @@
+# Primeland · Which base makes the rows line up?
+
+PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.md) · [Data](bounds.csv)
+
+**We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The formula gives a proven upper bound in general. We proved it is exact for every odd prime power and for a power of a prime at least 5 multiplied by 3 or 9. The general equality remains open.
+
+## What repeats
+
+Choose an odd modulus M ≥ 3. For a product remainder N coprime to M, go through the possible midpoints x in order modulo M. Count how many ordered pairs of remainders have product N and midpoint x. Discard empty positions. The remaining counts are the weights we draw. A row width works when every new row starts at the same point in the weight pattern.
+
+For example, take M = 5 and N = 1. The possible pairs are (1,1), (2,3), (3,2) and (4,4). Their midpoints modulo 5 are 1, 0, 0 and 4, since a midpoint x satisfies 2x ≡ u+v modulo 5. The counts in order are 2, 1, 0, 0, 1. Removing zeros gives the repeating list **2, 1, 1**.
+
+At M = 105, three product remainders 1, 19 and 22 have shortest repeats 24, 18 and 16. Any common width must be a multiple of all three. Their least common multiple is 144, and the counting argument proves that 144 works for every other remainder too. No single pattern needs to span 144 positions.
+
+![Three maps showing the 24-position repeat at width 144, the 120-position repeat drifting at width 144 and the same repeat aligned at width 120](rows.png)
+
+In the top panel the three colours mean weights 1, 2 and 4. In the other two they mean 2, 4 and 8. For M = 1,155 and N = 211 the row advances 144 mod 120 = 24 places per line, so the sixth row matches the first. Width 120 fixes this one pattern. For all product remainders together the smallest width is 4,320. Remainders 1, 211, 661 and 232 require repeats 144, 120, 108 and 96, respectively.
+
+## Which changes matter?
+
+The last two digits in base b divide the surviving positions into b² columns. Every pattern lines up exactly if the common repeat divides b². The same rule holds for any number of digits. The pattern and its starting point must already be known.
+
+| Modulus M | Change from 105 | Common repeat | Smallest base for two digits | Base-12 digits needed |
+|---:|:---|---:|---:|---:|
+| 35 | Remove 3 | 72 | 12 | 2 |
+| 105 | Original | 144 | 12 | 2 |
+| 315 | Replace 3 with 9 | 144 | 12 | 2 |
+| 525 | Replace 5 with 25 | 336 | 84 | No fixed count |
+| 735 | Replace 7 with 49 | 576 | 24 | 3 |
+| 945 | Replace 3 with 27 | 288 | 24 | 3 |
+| 1,155 | Add a factor of 11 | 4,320 | 360 | No fixed count |
+| 1,365 | Add a factor of 13 | 6,048 | 504 | No fixed count |
+| 1,785 | Add a factor of 17 | 10,368 | 144 | 4 |
+| 15,015 | Add 11 and 13 | 181,440 | 2,520 | No fixed count |
+| 255,255 | Add 11, 13 and 17 | 13,063,680 | 30,240 | No fixed count |
+
+The useful contrast is **11 versus 17**. With 11 there are five or six possible midpoint remainders, depending on the product. The factor of five in the common repeat can never divide a power of 12. With 17 the counts are eight or nine. The repeat grows even more, yet four base-12 digits suffice. What matters is which primes divide the repeat.
+
+Replacing 3 with 9 kept the common repeat in all 372 matched comparisons. Locally, both admit one or two surviving positions per effective cycle with constant weights. The actual positions and weights can change. At 27 the weights can vary within a cycle, so the same reasoning no longer applies.
+
+## What the checks establish
+
+The [plan](plan.md) fixed the counting rule and the test of whether its bound was attained. The closed expression and the proof for special families came afterwards.
+
+* For every odd modulus from 3 to 501 we checked every coprime product remainder, 51,032 lists across 250 moduli.
+* We extended the check to every odd modulus through 10,001 and 14 larger examples through 435,435. For the larger cases it suffices to find lists whose shortest periods already require the predicted common width. The [10,936 witnesses](witnesses.csv) record these lower bounds across the full study. No case was left undecided.
+* [Independent verification](certify.py) counted 62,841,382 ordered pairs using modular inverses, rebuilt 61,554 lists and measured their periods with a different algorithm. It also checked the bases. The [construction check](construction.csv) tested 1,165 examples of the proof for special families.
+
+[Full table](bounds.csv) · [Audit totals](audit.json) · [Formula checks](law.json). In the table, unit_count, shortened and largest_seen describe only lists examined. A blank digits_in_12 means that no fixed number suffices for arbitrarily long lists.
+
+## What this buys us
+
+A common width preserves all the weight information once the pattern is known. It can be much larger than the width needed for one pattern. This study measures neither the information about the true position in new data nor the time needed to find it. A larger repeat alone gives no evidence of a better prediction.
+
+The next mathematical test is to isolate systems with two varying prime-power components. Look for a missing prime power in the least common multiple of the shortest repeats. An individual list can shorten by symmetry without changing that common multiple. The question is whether every list that could supply the same necessary factor can shorten at once.
+
+## Reproduce
+
+Run from this directory with Python 3.10 or later. Only the plot needs NumPy and Matplotlib.
+
+    sha256sum -c plan.sha256
+    python3 -B periods.py
+    python3 -B certify.py
+    python3 -B law.py
+    python3 -B plot_families.py
+
+Use results.sha256 to check the saved files. Rendering the plot with different fonts or library versions may change its checksum.

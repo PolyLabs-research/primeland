@@ -1,0 +1,8 @@
+{
+  "moduli": 5014,
+  "certificates": 10936,
+  "independent_words": 61554,
+  "ordered_pairs": 62841382,
+  "radix_checks": 5014,
+  "exhaustive_moduli": 250
+}

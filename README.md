@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Can we skip whole rows and blocks?
+
+[Reflection](stretches/README.md) pairs rows with their reversals. Counting one of each pair cut time by **49.8%** against the earlier automatic selector across 45 grids. At a trillion starts per grid, testing two blocks together saved another 4.88% on the first panel and 6.08% on fresh grids. Smaller grids gave mixed results. Both counts matched an exhaustive scan on all 72 grids. [See the timings](stretches/stretches.png) or [try the counter](stretches/README.md#design-and-reproduction).
+
 ## Can the pattern choose a faster map?
 
 The [automatic selector](choose/README.md) chose the fastest measured block width on **68 of 75 new grids** and was within 5% on 74. The count agreed with a complete scan on every grid. After charging the same cost for identical width choices, it saved 1.58% over always using 1,024 steps and 0.94% over choosing by size band. These are small gains on the tested processor. [See the comparison](choose/choices.png) or [try the selector](choose/README.md#use-or-reproduce).
@@ -170,6 +174,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B choose/follow.py
     python3 -B choose/contrast.py
     python3 -B choose/plot.py
+    python3 -B stretches/run.py
+    python3 -B stretches/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

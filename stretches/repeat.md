@@ -1,0 +1,3 @@
+# Endpoint check on a fresh panel
+
+Exploratory follow-up to the first 45 grids. Repeat the ordinary folded method, the two-block check and the signed two-block map. Add a smaller map storing a single pair of safe endpoint limits per two-block stretch. Keep the widths unchanged. Use 27 fresh grids, nine per size with three new prime pairs at each size, and require agreement with the independent vector scan. Use four rounds per grid in balanced order, medians per grid then sums. Compare all three with folding alone. Record both speed and percentage bypassed. The primary panel already showed that a high bypass fraction alone does not demonstrate a timing gain.

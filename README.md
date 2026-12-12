@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Exact window counts at a trillion positions
+
+The [larger-scale test](scale/README.md) covered **9.9 trillion starting positions** on 18 new grids. We can count how many times a window rises or falls within a block and use those totals to bound every count inside it. Splitting uncertain blocks of 512 steps into pieces of 64 left **0.049% of starts** to check individually. All counts matched two vectorised full scans.
+
+Including setup, the refined method achieved a 7.13× speedup near 100 billion positions and 5.01× near a trillion against the faster scan on each grid. The gain was largest for the closest prime pairs in this small panel. The earlier mean rule continued to exclude over 99% of starts in each band but cost more than the vectorised scans. [See the results by prime ratio](scale/scale.png).
+
 ## Which windows can we safely skip?
 
 The [two-cycle study](alignment/README.md) gives a [bound](alignment/bound.md) on how far counts can move within a group of neighbouring windows. Across 72 fresh grids, it certified **99.62% of starts** clear of both extremes. Checking the rest matched the complete scan on every grid. Near a grid size of ten billion the exact count took 3.00 seconds against 5.55 seconds on the timed prime pair. Scanning was faster at the two smaller sizes. [See the comparison](alignment/bound.png).
@@ -146,6 +152,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B tails/plot.py
     OMP_NUM_THREADS=12 python3 -B alignment/run.py
     python3 -B alignment/plot.py
+    python3 -B scale/run.py --data-only
+    python3 -B scale/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

@@ -97,3 +97,5 @@ For at least one varying component, write Bᵢ = (pᵢ−1)/2 for each component
     L divides R(M), and R(M) divides L × ∏ Bᵢ / gcd(B₁,…,Bₛ).
 
 For example, at 105 we have proved the general contribution 24 from squares. The remaining multiplier is 6. Its necessity at 105 is certified by the actual periods 18 and 16, but the square argument alone cannot force it. In a mixed choice the nonsquare components contribute Bᵢ equally weighted survivors. Repetitions can now have odd order, and the two-root argument no longer applies.
+
+The [mixed-case proof](mixed-case.md) handles repetitions of any order and completes the formula for every modulus supported on 3, 5, 7 and 11.

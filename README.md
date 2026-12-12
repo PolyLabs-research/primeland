@@ -2,9 +2,15 @@
 
 PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.md) · [Data](bounds.csv)
 
-**We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The formula gives a proven upper bound in general. We proved it is exact for every odd prime power and for a power of a prime at least 5 multiplied by 3 or 9. The general equality remains open.
+**We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The [formula](proof.md) gives a proven upper bound for all odd moduli. Equality remains open in general.
 
-**New result** · [The square case](square-case.md) holds for any number of prime powers. Except at 3 and 9, some square product remainder always needs its entire list. The proof combines a circle argument with an exact finite check. The [examples](square_examples.csv) give one such remainder for each of the 5,012 applicable moduli in the study.
+## Proven cases
+
+* **The original maps and their powers.** The [mixed-case proof](mixed-case.md) establishes the smallest common width for every product of powers of 3, 5, 7 and 11. Any of the primes can be omitted. The proof combines an inequality with [180 finite checks](mixed_examples.csv).
+* **Any odd prime power**, alone or multiplied by 3 or 9, is covered by the [basic proof](proof.md).
+* **Square product remainders.** For any odd modulus other than 3 or 9, at least one invertible square needs its entire list of surviving positions. The [circle proof](square-case.md) works for any number of prime factors. The [examples](square_examples.csv) give one such remainder for each applicable modulus in the study.
+
+For any fixed finite set of odd primes, the question for all their powers [reduces to finitely many cases](mixed-case.md). The two circle proofs use exact finite computations. These are research arguments, open to review.
 
 ## What repeats
 
@@ -54,7 +60,7 @@ The [plan](plan.md) fixed the counting rule and the test of whether its bound wa
 
 A common width preserves all the weight information once the pattern is known. It can be much larger than the width needed for one pattern. This study measures neither the information about the true position in new data nor the time needed to find it. A larger repeat alone gives no evidence of a better prediction.
 
-The remaining question concerns products that are squares at some prime factors and nonsquares at others. The square theorem guarantees the part of the common repeat coming from the square counts. Can all the necessary extra factors from the nonsquare counts be forced as well?
+The remaining question is how to handle arbitrary combinations of square and nonsquare remainders without a new finite check for each set of primes. A useful next case is to add 13, whose nonsquare count of 6 shares factors with the counts at both 5 and 7.
 
 ## Reproduce
 
@@ -66,6 +72,9 @@ Run from this directory with Python 3.10 or later. Only the plot needs NumPy and
     python3 -B law.py
     python3 -B square_check.py
     python3 -B square_examples.py
+    python3 -B mixed_check.py
+    python3 -B mixed_audit.py
     python3 -B plot_families.py
+    sha256sum -c results.sha256
 
 Use results.sha256 to check the saved files. Rendering the plot with different fonts or library versions may change its checksum.

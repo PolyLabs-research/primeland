@@ -61,7 +61,7 @@ Here y is the unique one of P−a and P+a that is ±a modulo m, by the choice of
 | 9 | 7 | 1 | 8 | 10 |
 | 9 | 11 | 1 | 10 | 26 |
 
-This rules out the half-turn, proving D(M,a²) = 2A. The [circle argument](square-case.md) extends the full period for square choices to any number of prime powers. For several varying prime powers the equality R = U is still a conjecture in general.
+This rules out the half-turn, proving D(M,a²) = 2A. The [circle argument](square-case.md) extends the full period for square choices to any number of prime powers. The [mixed-case argument](mixed-case.md) proves equality for every modulus supported on 3, 5, 7 and 11. Equality for arbitrary odd moduli remains a conjecture.
 
 ## What the digits encode
 

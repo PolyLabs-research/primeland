@@ -4,6 +4,8 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The formula gives a proven upper bound in general. We proved it is exact for every odd prime power and for a power of a prime at least 5 multiplied by 3 or 9. The general equality remains open.
 
+**New result** · [The square case](square-case.md) holds for any number of prime powers. Except at 3 and 9, some square product remainder always needs its entire list. The proof combines a circle argument with an exact finite check. The [examples](square_examples.csv) give one such remainder for each of the 5,012 applicable moduli in the study.
+
 ## What repeats
 
 Choose an odd modulus M ≥ 3. For a product remainder N coprime to M, go through the possible midpoints x in order modulo M. Count how many ordered pairs of remainders have product N and midpoint x. Discard empty positions. The remaining counts are the weights we draw. A row width works when every new row starts at the same point in the weight pattern.
@@ -52,7 +54,7 @@ The [plan](plan.md) fixed the counting rule and the test of whether its bound wa
 
 A common width preserves all the weight information once the pattern is known. It can be much larger than the width needed for one pattern. This study measures neither the information about the true position in new data nor the time needed to find it. A larger repeat alone gives no evidence of a better prediction.
 
-The next mathematical test is to isolate systems with two varying prime-power components. Look for a missing prime power in the least common multiple of the shortest repeats. An individual list can shorten by symmetry without changing that common multiple. The question is whether every list that could supply the same necessary factor can shorten at once.
+The remaining question concerns products that are squares at some prime factors and nonsquares at others. The square theorem guarantees the part of the common repeat coming from the square counts. Can all the necessary extra factors from the nonsquare counts be forced as well?
 
 ## Reproduce
 
@@ -62,6 +64,8 @@ Run from this directory with Python 3.10 or later. Only the plot needs NumPy and
     python3 -B periods.py
     python3 -B certify.py
     python3 -B law.py
+    python3 -B square_check.py
+    python3 -B square_examples.py
     python3 -B plot_families.py
 
 Use results.sha256 to check the saved files. Rendering the plot with different fonts or library versions may change its checksum.

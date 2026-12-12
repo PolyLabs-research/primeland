@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Jump to any window
+
+The [window study and query tool](windows/README.md) count weights in a chosen interval without building the preceding list. With two comparable primes near a billion in product, looking up 64 survivors averaged 42 times faster than scanning, including setup. For 64 raw positions, scanning was faster. [See the comparison](windows/windows.png).
+
+Across every start in each of 12 examples near a trillion, survivor count explained over 99.9997% of the variation in total weight across 64 raw positions. Fix the number of survivors at 64 instead, and at least 99.945% of windows have weight four throughout.
+
 ## How the two parts fit together
 
 The [centred rank argument](tightening.md) covers effective moduli from ten billion upwards. Measure effective size by keeping a prime power in full when the product is a square modulo that prime and counting only the prime otherwise. This handles arbitrarily high powers on either side.
@@ -122,6 +128,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B individual/plot.py
     python3 -B speed/run.py
     python3 -B speed/plot.py
+    python3 -B windows/run.py
+    python3 -B windows/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

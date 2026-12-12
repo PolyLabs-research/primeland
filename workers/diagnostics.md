@@ -1,0 +1,3 @@
+# What costs time?
+
+Exploratory follow-up after selecting 1,024 phases on the screen and seeing the first large trials. The size sweep changes the assignment policy and how much data is active on each core at once. Hold the chunks at 1,024, then assign them round-robin ahead of time or let each idle worker take the next one. Use four alternating rounds on the middle-ratio trillion grid (id 3). Record work per thread and time to the last join in separate instrumented runs. Record time spent waiting at both barriers and time acquiring and running the shared merge in the earlier bounded method as well. Timers perturb the code. Separate these diagnostics from the main benchmark. Require exact agreement with the saved full scan.

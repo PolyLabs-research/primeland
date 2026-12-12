@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Can the workers finish independently?
+
+[Independent workers](workers/README.md) cut combined time from **24.43 to 14.11 seconds** against shared batches on three grids near a trillion starts each, with every histogram unchanged. They kept the roughly 90% memory saving against the full table. On another grid, dynamic assignment saved 38.8% against round-robin with 16 workers but cost 5.2% with eight. Uneven worker progress made the difference. [See the measurements](workers/workers.png) or [try either schedule](workers/README.md#use-the-counter).
+
 ## How much of the map must stay in memory?
 
 [Batching the jump tables](batches/README.md) and bounding the counts each worker can reach cut peak resident memory from **473.3 to 46.4 MiB** on the original trillion-position grid. The complete histogram was identical. The median time rose by 5.3% in that comparison. [See the measurements](batches/memory.png) or [try the counter](batches/README.md#try-it).
@@ -195,6 +199,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B gaps/plot.py
     python3 -B batches/check.py
     python3 -B batches/plot.py
+    python3 -B workers/check.py
+    python3 -B workers/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

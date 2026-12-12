@@ -1,0 +1,9 @@
+# Does 192 carry over to the arithmetic masks?
+
+12 December 2026. Proof and verification plan. The previous study derived 192 for independent fair bits and measured a root mean square of 1.017 times that reference on 8,192 arithmetic inputs. Here the average is uniform over every unit N modulo pq, with both square classes at each prime in their natural equal proportions. The target is the leading term of the mean squared difference between exact and predicted **variance**, in variance units before squaring.
+
+Separate the weight that counts square roots from the correction where a square is zero. Prove the principal covariance matches the fair-bit covariance up to an explicit factor. Control the operator norm of the correction and multiply local bounds across primes. Check the identities independently on small prime fields, including direct enumeration of all unit remainders using cyclic window counts. Use the resulting local covariances to measure whole populations on larger grids, checking both the aggregate and each square class.
+
+For examples use the first block of each of the four ratio targets in the ten-billion and trillion bands of decay/reference.csv. Also use the six decade bands from 10^4 through 10^9 at the same ratio targets, with p the first prime strictly above the integer part of the square root of target size divided by target ratio, and q the first prime strictly above the target ratio times p. Compare the exact full-population mean square with p²/(192q) and the finite fair-bit reference. Include the largest scale even if only a certified interval is practical there. Distinguish a calculation over every admissible remainder from a sample.
+
+A separate observation from the initial algebra checks is that the local diagonal correction seems to depend on the prime modulo 8 and on representations by x²+2y². Check this on all primes through 10,000. Keep any conjectural part separate from the proof of 192.

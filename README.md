@@ -4,11 +4,17 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Why does 192 appear in the variance error?
+
+A [proof draft](constant/proof.md) derives the mean squared error of the short-mask variance prediction for **all odd prime pairs p < q** as the smaller prime grows. Averaged over every input coprime to pq, it is asymptotic to **p²/(192q)**. For p ≥ 10,000 the relative difference from this expression is at most 48/p. This covers arbitrarily unequal primes. The error is measured in variance units before squaring.
+
+The [full averages](constant/README.md) separate the four square classes and show how much their deviations cancel. The [chart](constant/constant.png) distinguishes 32 exact averages through about a trillion starts from three intervals through a quadrillion. The calculation takes both primes as given. On [20 additional grids](constant/classes.md), two local corrections reduced the root mean square discrepancy in predicting the four class averages by a factor of 31.8.
+
 ## How fast does the variance prediction improve?
 
 In a [controlled study of 20,992 inputs](decay/README.md), the mean percentage error fell by about half for every sixteenfold increase in grid size. It dropped from **0.313% at a billion starts to 0.0314% at ten trillion**. All 64 matched series improved at every scale. [See the forecasts and prime ratios](decay/decay.png).
 
-A [proof draft](decay/proof.md) gives exact cancellation of signed variance errors when averaging over one short-prime square class with the longer remainder fixed. It bounds the mean absolute relative error by an inverse fourth root of grid size. The exact leading rate is open. A [separate 8,192-input check](decay/binary.md) tested a possible multiplier for the root mean square in variance units.
+A [proof draft](decay/proof.md) gives exact cancellation of signed variance errors when averaging over one short-prime square class with the longer remainder fixed. It bounds the mean absolute relative error by an inverse fourth root of grid size. The exact leading rate for that mean absolute relative error remains open. A [separate 8,192-input check](decay/binary.md) tested a possible multiplier for the root mean square in variance units.
 
 ## How far can we measure the spread?
 
@@ -224,6 +230,10 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B limits/spread.py
     python3 -B decay/check.py
     python3 -B decay/plot.py
+    python3 -B constant/check.py
+    python3 -B constant/compare.py --check
+    python3 -B constant/contrast.py
+    python3 -B constant/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

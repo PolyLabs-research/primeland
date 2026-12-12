@@ -1,0 +1,7 @@
+# Additional test of the four square classes
+
+12 December 2026. The 32 whole populations are exploratory for this question. After inspecting their class contrasts we tried predicting each of the four class mean squares, divided by p²/(192q), by 1 plus the signed sum of the two local differences. At prime r the difference is (square seed energy − nonsquare seed energy)/r². Use a plus sign for a square input at that prime and minus for a nonsquare. There are no fitted coefficients. The root mean square of the four discrepancies improved on every one of the 32 grids.
+
+Before calculating any new populations, fix 20 further pairs. For i from 0 through 19 take p to be the smallest prime strictly above 60,000 + 2,000i. Take q to be the smallest prime strictly above p times the ratio at index i modulo 5 from 1.01, 1.39, 1.99, 2.01, 8. This includes both sides of the change at twice the shorter period. Keep every grid.
+
+The primary comparison is the root mean square discrepancy over all 80 class means, weighting each equally and using the same denominator p²/(192q) throughout each grid. Compare the signed sum with predicting 1 in all classes. Predict at least a tenfold reduction pooled and improvement on at least 18 of 20 grids by their own four-class RMS. Also report the largest corrected discrepancy and how many individual estimates worsened. This separate test has no bearing on the proof for the average of all four classes.

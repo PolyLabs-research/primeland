@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## How much does the prime ratio explain?
+
+In the [ratio study](ratio/README.md), the closest pair needed fewer individual checks and achieved a larger speedup than the widest pair in all 12 sets matched by grid size. Yet only one set lined up by workload at all five ratios. A [calculation that keeps the longer cycle](ratio/mathematics.md) predicts the exceptions using only the survivor total at the smaller prime.
+
+On 120 further grids with the smaller cycle held fixed, retaining the longer pattern cut average absolute error from 525 to 10 checks per million. This estimates work on known midpoint maps. Timing also depends on setup and the cost of processing whole blocks. [See the comparison](ratio/ratio.png).
+
 ## Exact window counts at a trillion positions
 
 The [larger-scale test](scale/README.md) covered **9.9 trillion starting positions** on 18 new grids. We can count how many times a window rises or falls within a block and use those totals to bound every count inside it. Splitting uncertain blocks of 512 steps into pieces of 64 left **0.049% of starts** to check individually. All counts matched two vectorised full scans.
@@ -154,6 +160,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B alignment/plot.py
     python3 -B scale/run.py --data-only
     python3 -B scale/plot.py
+    python3 -B ratio/run.py
+    python3 -B ratio/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

@@ -1,0 +1,9 @@
+matched_set,band,ppm_ends,ppm_ordered,both_ppm_ends,both_ppm_ordered,keep_ppm_ends,keep_ppm_ordered,after512_pct_ends,after512_pct_ordered,speed_ends,speed_ordered,no_scan_setup_ends,no_scan_setup_ordered,loops_ends,loops_ordered,joint
+0,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+1,fixed,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1
+2,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+3,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+4,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+5,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+6,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1
+7,fixed,1,0,1,1,1,0,1,0,1,0,0,0,0,0,1

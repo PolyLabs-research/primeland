@@ -2,6 +2,8 @@
 
 **Proof draft for review.** This extends the [harmonic argument](harmonics.md) to the case of a small fixed square component and a growing nonsquare product. It concerns the [midpoint weights](proof.md) only.
 
+The [centred argument](tightening.md) now gives a sufficient bound of 10^10. This page records the original derivation.
+
 ## Statement
 
 Prescribe whether an invertible product remainder N is square or nonsquare at each prime dividing an odd modulus. Keep the full prime power P = p^e at a square choice and just the prime q at a nonsquare choice. Write S for the product of the retained square powers, Q for the product of the nonsquare primes and **H = SQ**. We call H the effective modulus. A higher power at a nonsquare choice merely repeats the raw block, since every surviving local weight is two.

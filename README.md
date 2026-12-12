@@ -6,7 +6,9 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 ## A bound for large effective moduli
 
-The [new proof draft](rank.md) gives a sufficient bound of 10^160 for a full-length example at every nonconstant square and nonsquare choice. Measure size after replacing each nonsquare prime power by its prime. For squarefree moduli the size is unchanged. This leaves a finite but very large range of effective choices to settle. The argument is open to review.
+The [latest proof draft](tightening.md) lowers the sufficient cutoff from 10^160 to **10,000,000,000**. For each nonconstant choice of which prime factors see a square or a nonsquare, it guarantees at least one product remainder whose list needs its entire length above that effective size. The proof uses a short [rational calculation](tightening.py) and is open to review.
+
+Measure effective size by keeping the full prime power at a square choice and replacing each nonsquare prime power by its prime. For odd squarefree moduli this leaves the size unchanged, so the result gives the common repeat formula from ten billion upwards. Smaller effective choices still need a general argument or separate checks.
 
 In the [fixed-component experiment](fixed.md), all 1,141 combinations had a full-length example. [See how the wave changes](rank.png) when the product stays at 278 and two primes are added in turn.
 
@@ -78,7 +80,7 @@ At 15,015, changing the square status of one prime at a time from the all-square
 
 We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
 
-The remaining question is how to bring the analytic bound within reach of the finite checks.
+The next question is which effective choices below ten billion can already be settled by their own tighter estimates.
 
 ## Reproduce
 
@@ -102,6 +104,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     OMP_NUM_THREADS=10 python3 -B fixed.py
     python3 -B rank_check.py
     python3 -B rank_constants.py
+    python3 -B tightening.py
+    python3 -B tightening_check.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

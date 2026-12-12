@@ -48,7 +48,7 @@ Here p stays at 11, and Q goes from 5 to 35 to 455. At modulus 5,005 the wave si
 
 The [new argument](rank.md) first measures the difference between the marker distribution and the distribution of all surviving positions on the original grid. It then estimates how much the wave can change as we close the gaps and place survivors at equal distances. The two distributions share every nonsquare component. Subtracting them makes the error small enough on average to guarantee a nonzero wave at some product remainder, even when the square part stays fixed.
 
-The draft gives a sufficient threshold of 10^160 for the effective modulus. The effective modulus keeps square prime powers and replaces each nonsquare power by its prime. Here it is simply pQ. The threshold is a conservative analytic bound. All combinations in the table are far below it and were checked directly. The interval between the finite results and the sufficient bound remains open in general.
+The first draft gave a sufficient threshold of 10^160. The [revised argument](tightening.md) lowers it to 10^10 for the effective modulus. The effective modulus keeps square prime powers and replaces each nonsquare power by its prime. Here it is simply pQ. The threshold is a conservative analytic bound. All combinations in the table are far below it and were checked directly. The interval between the finite results and the sufficient bound remains open in general.
 
 ## Checks
 

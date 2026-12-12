@@ -16,7 +16,7 @@ We obtain three results.
 
 1. **Frequency.** Fix Q and let S grow, with no bound on the number of square components. For each ε > 0, the fraction of remainders of that prescribed type with k > 1 is at most a constant depending on Q and ε times S^(−1/4+ε). In particular it tends to zero.
 2. **Possible symmetries.** For fixed Q and all sufficiently large S, every k divides 16. If L is odd this forces k = 1 for every remainder of that type.
-3. **Existence with varying Q.** For every fixed δ > 0 and sufficiently large H, any type with S ≥ H^δ admits at least one full-length list. This guarantees attainment of the corresponding length in the [common repeat](proof.md). The [subsequent argument](rank.md) removes this relative-size condition for sufficiently large H.
+3. **Existence with varying Q.** For every fixed δ > 0 and sufficiently large H, any type with S ≥ H^δ admits at least one full-length list. This guarantees attainment of the corresponding length in the [common repeat](proof.md). The [rank argument](rank.md) removes this relative-size condition for sufficiently large H. The [revised proof](tightening.md) gives the explicit cutoff 10^10.
 
 These are asymptotic statements. They do not give a threshold of four primes, explain every small exception, or establish that the proportion decreases at every step.
 

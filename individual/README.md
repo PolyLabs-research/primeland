@@ -106,4 +106,4 @@ From the repository root, using Python 3.10 or later and g++ with C++17 and Open
     python3 -B individual/run.py
     sha256sum -c results.sha256
 
-The optional figure uses Matplotlib via `python3 -B individual/plot.py`. The integer checks do not depend on the plot. All reported calculations assume the modulus and its local structure are accessible. Counting rank queries measures one part of the work. No factor-recovery or elapsed-time advantage is claimed.
+The optional figure uses Matplotlib via `python3 -B individual/plot.py`. The integer checks do not depend on the plot. All reported calculations assume the modulus and its local structure are accessible. Counting rank queries measures one part of the work. The [follow-up timing study](../speed/README.md) compares end-to-end costs for products of two primes. It measures period calculation only.

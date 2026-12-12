@@ -24,6 +24,10 @@ For composite moduli, we tested an exact rule using the positions of rare weight
 
 The [harmonic argument](harmonics.md) proves that early repeats become rare when the primes with nonsquare products stay fixed and the square components grow. It also gives a sufficient condition for a full-length example when both sides grow.
 
+## Is it quicker to query a few positions?
+
+In the [period timing study](speed/README.md), a rank lookup method averaged 1.88 ms against 120.42 ms for a scan with early stopping on 12 follow-up cases near ten billion. The two primes were comparable in size. With one prime fixed at 11 and a modulus near a million, the scan was about twice as fast. The measurements include preparation. They describe the cost of determining the repeat. [See the comparison](speed/comparison.png).
+
 ## Earlier proofs for special cases
 
 * **Every product of powers of 3, 5, 7, 11 and 13.** The [proof through 13](overlap.md) allows any of these primes to be absent. The [earlier proof through 11](mixed-case.md) gives the circle argument. The extension groups components together and checks [2,049 finite cases](overlap_cases.csv).
@@ -86,7 +90,7 @@ At 15,015, changing the square status of one prime at a time from the all-square
 
 We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
 
-Storing the shortest individual repeats saved 0.089% of the nonconstant entries in the [exhaustive composite panel](individual/panels.csv). The next question is when the cost of querying a few ranks beats a direct scan, including the work of building and ordering the local sets.
+Storing the shortest individual repeats saved 0.089% of the nonconstant entries in the [exhaustive composite panel](individual/panels.csv). A separate [timing comparison](speed/README.md) measures the cost of finding the period, including building and ordering local sets.
 
 ## Reproduce
 
@@ -116,6 +120,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B closure/plot.py
     python3 -B individual/run.py
     python3 -B individual/plot.py
+    python3 -B speed/run.py
+    python3 -B speed/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

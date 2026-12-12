@@ -1,0 +1,7 @@
+# Can we set the amount of work before seeing the primes' local patterns?
+
+Follow-up after the 5,184 smaller pairs. Treat the geometric fraction of squared weight as a proposed budget selector. Take the first denominator limit where that fraction reaches 80%. Compare with keeping b through 64, 512, 4096, and the integer part of √p. Use the same signed J score relative to zero. Also record the number of contributions needed to reach the geometric 50% mark.
+
+For an additional check take 40 different smaller primes in each of three groups starting at 50,000, 100,000 and 200,000, evenly spaced targets over the next 10%. For each choose the first available prime strictly above that target, and similarly choose q at 1.05, 1.60, 2.40 or 5.40 times p in rotation. Exclude all primes from the preceding panels and both tables in the earlier study. Use every pair. Before computing these interactions expect the 80% rule to explain 70–90% pooled across the 120 new pairs, and the square root rule to explain 40–70%. Check whether the 80% rule uses under 1% as many contributions as the direct upper triangle on every new pair. Report the ratio count separately from elapsed time.
+
+Also evaluate the five predictions on the earlier 20 additional grids and four trillion-scale grids from the previous study. Their whole answers are known. Keep the small groups separate from the new comparison. This extension is a test of approximate values. The earlier proof for the mean of all classes does not imply the rule.

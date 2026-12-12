@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The prime interaction map · PolyLabs Research</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f3;--ink:#15384b;--faint:#4c6370;--hair:#ced8d7;--neg:#a03b1e;--pos:#006b65;--focus:#135a9f;--pred:#bc4a1a;--surface:white}
+@media(prefers-color-scheme:dark){:root{--paper:#101d24;--ink:#e9f2f5;--faint:#adc4cd;--hair:#384f57;--neg:#ff915e;--pos:#44dec2;--focus:#7fc1ff;--pred:#ffa978;--surface:#192831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.42 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px clamp(14px,3vw,38px)}
+h1,h2,p{margin:0}h1{font:clamp(2rem,5vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.038em;margin:6px 0 12px}
+h2{font-size:1rem;font-weight:600}.kicker{color:var(--pos);font-size:.77rem;letter-spacing:.12em;font-weight:700}
+p{color:var(--faint);max-width:78ch}.small{font-size:.86rem;color:var(--faint)}
+header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,.metrics,.pick{display:grid;gap:14px;align-items:center}
+nav{grid-template-columns:1fr 1fr 1.4fr;margin-top:20px}
+.metrics{grid-template-columns:repeat(3,1fr);margin:18px 0;border-block:1px solid var(--hair);padding:12px 0;gap:10px}
+label,.metrics span{display:block;color:var(--faint);font-size:.87rem}
+output,b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.metrics output{display:block;font-size:1.4rem}
+select,input{width:100%;min-height:42px;cursor:pointer;accent-color:var(--pos);font:inherit;color:var(--ink);margin:0}
+select{font-size:1rem;border:1px solid var(--hair);background:var(--surface);border-radius:6px;padding:4px 9px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#map{height:clamp(226px,34vw,352px)}
+#trace{height:172px;margin-top:5px}
+.pick{grid-template-columns:1fr 1fr 2.6fr;margin:6px 0 20px}
+.pick .flex{font-size:.86rem}
+.legend{display:inline-flex;gap:7px;align-items:center;font-size:.8rem;color:var(--faint)}
+i{width:90px;height:10px;background:linear-gradient(90deg,var(--neg),var(--surface),var(--pos))}
+.legend b{display:inline-block;width:19px;border-top:2px solid var(--ink)}
+.legend b:last-of-type{border-top:2px dashed var(--pred)}
+details{margin-top:18px;border-top:1px solid var(--hair);padding:14px 0}
+summary{cursor:pointer}details p{margin:12px 0;font-size:.93rem}
+@media(max-width:660px){nav{grid-template-columns:1fr 1fr;gap:10px}nav label:last-child{grid-column:1/-1}
+.pick{grid-template-columns:1fr 1fr;gap:10px}.pick .flex{grid-column:1/-1}
+.metrics{margin:8px 0 14px;align-items:start}.metrics span{font-size:.78rem;display:flex;flex-direction:column;justify-content:space-between;height:100%}.metrics output{font-size:1.13rem}
+input{min-height:35px}main{padding-top:16px}.kicker{font-size:.7rem}}
+</style>
+<main>
+<header><span class="kicker">POLYLABS RESEARCH &nbsp; / &nbsp; PRIMELAND</span><span class="small">12 December 2026</span></header>
+<h1>How two primes interact</h1>
+<p>Each row holds the smaller prime fixed. Move across it to vary the larger prime. Change the ratio limit to see how much of the pattern comes from simple distance ratios.</p>
+<nav aria-label="Map settings">
+<label>Prime pairs<select id="panel"><option>Fresh test</option><option>First map</option></select></label>
+<label>Map view<select id="mode"><option>Measured</option><option>Predicted</option><option>Remaining</option></select></label>
+<label>Ratio limit &nbsp; <output id="cut"></output><input type="range" id="limit" min="0" max="9" value="6" aria-label="Ratio limit"></label>
+</nav>
+<div class="metrics" aria-live="polite">
+<span>Ratios used<output id="terms"></output></span>
+<span>Squared error removed<output id="gain"></output></span>
+<span>Signs correct<output id="right"></output></span>
+</div>
+<div class="flex"><h2 id="direction">Smaller p ↓ &nbsp; Larger q →</h2><span class="legend">−12<i></i>+12</span></div>
+<canvas id="map" role="img" aria-label="Interaction by prime pair. Negative values are orange, positive values green. Select p and q below for numbers."></canvas>
+<div class="pick">
+<label>Smaller prime p<select id="p"></select></label><label>Larger prime q<select id="q"></select></label>
+<div class="flex" aria-live="polite"><span>Measured <b id="actual"></b></span><span>Predicted <b id="estimate"></b></span><span>Remaining <b id="left"></b></span></div>
+</div>
+<div class="flex"><h2 id="held"></h2><span class="legend"><b></b>Measured <b></b>Predicted</span></div>
+<canvas id="trace" role="img" aria-label="Measured and predicted interaction for the selected row in order of increasing larger prime"></canvas>
+<p class="small">Values show the scaled interaction J. The map colours saturate at ±12. Both scores use the full selected grid.</p>
+<details><summary>What the numbers mean</summary>
+<p>For each pair we compare four groups of inputs. An input can be a square at both primes, at just one, or at neither. We measure the mean squared error of our variance prediction in each group and divide by p² / (192q).</p>
+<p>Add the two values for matching square status, subtract the two for different status, and divide by four. This gives the interaction. Multiplying by √(pq) gives J so that larger grids remain visible.</p>
+<p>The prediction keeps pairs of distances whose ratio reduces to numbers no larger than the limit. At 2 it includes equal distances and every pair in the ratio 1 to 2. The two orders count together. Remaining means measured minus predicted.</p>
+<p>The error score compares the sum of squared remaining values with the sum of squared measured values. A score of 100% means an exact match. Zero means a tie with predicting no interaction. Signs compare the direction of each prediction with the measured direction.</p>
+<p>Each column is one tested prime, in increasing order. Connecting adjacent points in the row helps trace the sequence. The calculation assumes both grid primes are supplied.</p>
+</details>
+</main>
+<script>
+'use strict';
+const {grids,cuts,counts}=__DATA__;
+const el=id=>document.getElementById(id);
+let grid,row=0,col=0,k=6,mode=0;
+const fmt=t=>(t>0?'+':'')+t.toFixed(2).replace('-','−');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+function values(i,j){
+ const n=i*grid.q.length+j;
+ const x=grid.values[0][n]/1e6, y=grid.values[k+1][n]/1e6;
+ return [x,y,x-y];
+}
+function layout(id){
+ const a=el(id), w=a.clientWidth,h=a.clientHeight,r=Math.min(3,devicePixelRatio||1);
+ a.width=Math.round(w*r);a.height=Math.round(h*r);
+ const ctx=a.getContext('2d');ctx.scale(r,r);ctx.font='12px system-ui';
+ ctx.textBaseline='middle';ctx.fillStyle=css('faint');
+ return [ctx,w,h];
+}
+function ticks(n,w){
+ const count=Math.max(2,Math.min(n,Math.floor(w)));
+ return Array.from({length:count},(_,j)=>Math.round(j*(n-1)/(count-1)));
+}
+function drawMap(){
+ const [c,w,h]=layout('map'),N=grid.q.length,M=grid.p.length;
+ const dx=(w-65)/N,dy=(h-32)/M,x=j=>42+j*dx,y=i=>26+i*dy;
+ c.textAlign='center';for(const j of ticks(N,(w-65)/59))c.fillText(grid.q[j],x(j+.5),13);
+ c.textAlign='right';for(const i of ticks(M,(h-32)/24))c.fillText(grid.p[i],36,y(i+.5));
+ c.fillStyle=css('surface');c.fillRect(42,26,dx*N,dy*M);
+ const colours=[css('neg'),css('pos')];
+ for(let i=0;i<M;i++) for(let j=0;j<N;j++){
+   const t=values(i,j)[mode];c.fillStyle=colours[+(t>0)];
+   c.globalAlpha=Math.min(1,Math.abs(t)/12);
+   c.fillRect(Math.round(x(j)),Math.round(y(i)),Math.round(x(j+1))-Math.round(x(j)),Math.round(y(i+1))-Math.round(y(i)));
+ }
+ c.globalAlpha=1;c.strokeStyle=css('ink');c.lineWidth=1.2;c.strokeRect(41,y(row),dx*N+2,dy);
+ c.lineWidth=2;c.strokeRect(x(col)-1,y(row)-1,dx+2,dy+2);
+ c.fillStyle=css('ink');c.fillText('◀',x(N)+16,y(row+.5));
+}
+function trace(){
+ const [c,w,h]=layout('trace'),N=grid.q.length;
+ const x=j=>42+(w-65)*j/(N-1), y=t=>8+(h-40)*(20-t)/40;
+ for(const t of [-16,-8,0,8,16]){
+   c.strokeStyle=css(t?'hair':'faint');c.lineWidth=.8;c.beginPath();c.moveTo(42,y(t));c.lineTo(w-23,y(t));c.stroke();
+   c.textAlign='right';c.fillText(t,36,y(t));
+ }
+ c.textAlign='center';for(const j of ticks(N,(w-65)/59))c.fillText(grid.q[j],x(j),h-14);
+ c.beginPath();c.moveTo(x(col),6);c.lineTo(x(col),h-32);c.strokeStyle=css('faint');c.stroke();
+ for(let a=0;a<2;a++){
+   c.strokeStyle=css(a?'pred':'ink');c.lineWidth=1.8;c.setLineDash(a?[5,3]:[]);c.beginPath();
+   for(let j=0;j<N;j++)c.lineTo(x(j),y(values(row,j)[a]));
+   c.stroke();c.setLineDash([]);c.fillStyle=c.strokeStyle;c.beginPath();c.arc(x(col),y(values(row,col)[a]),3.5,0,Math.PI*2);c.fill();
+ }
+}
+function render(){
+ const [x,y,t]=values(row,col);
+ el('actual').textContent=fmt(x);el('estimate').textContent=fmt(y);el('left').textContent=fmt(t);
+ el('held').textContent='Row for p = '+grid.p[row];
+ el('cut').textContent=cuts[k];el('limit').setAttribute('aria-valuetext',String(cuts[k]));
+ el('terms').textContent=counts[k].toLocaleString('en-GB');
+ el('gain').textContent=grid.gain[k].toFixed(1)+'%';el('right').textContent=grid.right[k].toFixed(1)+'%';
+ el('p').selectedIndex=row;el('q').selectedIndex=col;
+ drawMap();trace();
+}
+function choose(){
+ grid=grids[el('panel').selectedIndex];
+ row=0;col=0;
+ for(const key of ['p','q'])el(key).replaceChildren(...grid[key].map(v=>new Option(v,v)));
+ render();
+}
+function pick(event){
+ const a=event.currentTarget,r=a.getBoundingClientRect(),onMap=a.id==='map';
+ const x=(event.clientX-r.left-42)/(r.width-65),y=(event.clientY-r.top-26)/(r.height-32);
+ if(x<0||x>=1||(onMap&&(y<0||y>=1)))return;
+ if(onMap) row=Math.floor(y*grid.p.length);
+ col=onMap?Math.floor(x*grid.q.length):Math.round(x*(grid.q.length-1));
+ render();
+}
+el('panel').onchange=choose;
+el('limit').oninput=()=>{k=Number(el('limit').value);render()};
+el('mode').onchange=()=>{mode=el('mode').selectedIndex;render()};
+el('p').onchange=()=>{row=el('p').selectedIndex;render()};
+el('q').onchange=()=>{col=el('q').selectedIndex;render()};
+el('map').onclick=el('trace').onclick=pick;
+choose();window.addEventListener('resize',render);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+</script>
+</html>

@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## How far can we take reflection?
+
+The [affine symmetry proof draft](affine/proof.md) gives a limit for two distinct odd primes. For every window width from 2 to pq − 2, identity and reflection are the only invertible affine changes of address that preserve every count. Local runs of equal counts still help. On nine grids of about ten billion starts, [walking between changes](affine/README.md) produced the full histogram **1.91× faster than a reflected sliding scan**. [See the example](affine/runs.png).
+
 ## Can we skip whole rows and blocks?
 
 [Reflection](stretches/README.md) pairs rows with their reversals. Counting one of each pair cut time by **49.8%** against the earlier automatic selector across 45 grids. At a trillion starts per grid, testing two blocks together saved another 4.88% on the first panel and 6.08% on fresh grids. Smaller grids gave mixed results. Both counts matched an exhaustive scan on all 72 grids. [See the timings](stretches/stretches.png) or [try the counter](stretches/README.md#design-and-reproduction).
@@ -176,6 +180,9 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B choose/plot.py
     python3 -B stretches/run.py
     python3 -B stretches/plot.py
+    python3 -B affine/check.py
+    python3 -B affine/hist.py
+    python3 -B affine/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

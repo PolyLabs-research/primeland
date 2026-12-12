@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## Should each worker learn a chunk size?
+
+[Choosing the chunk size during the run](adaptive/README.md) saved **7.36% with 16 workers** and **3.75% with eight** against the faster published schedule on two grids near a trillion starts each. Only the larger pool cleared 5%. Asking for 3,072 phases and shortening the last chunks came within 1.2% of learning in both pools in a separate head-to-head check. All histograms matched. [See the timings](adaptive/adaptive.png) or [try the counter](adaptive/README.md#use-the-counter).
+
 ## Can the workers finish independently?
 
 [Independent workers](workers/README.md) cut combined time from **24.43 to 14.11 seconds** against shared batches on three grids near a trillion starts each, with every histogram unchanged. They kept the roughly 90% memory saving against the full table. On another grid, dynamic assignment saved 38.8% against round-robin with 16 workers but cost 5.2% with eight. Uneven worker progress made the difference. [See the measurements](workers/workers.png) or [try either schedule](workers/README.md#use-the-counter).
@@ -201,6 +205,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B batches/plot.py
     python3 -B workers/check.py
     python3 -B workers/plot.py
+    python3 -B adaptive/check.py
+    python3 -B adaptive/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

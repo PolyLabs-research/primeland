@@ -4,6 +4,12 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We can predict a width that lines up every pattern for a given odd modulus.** It was the smallest possible common width in all 5,014 cases tested. The [formula](proof.md) gives a proven upper bound for all odd moduli. Equality remains open in general.
 
+## When do patterns repeat early?
+
+[The symmetry study](symmetry.md) covers 6,431,524 lists. Keeping the product at 278, the map at 55 uses its whole list. Adding 7 makes the two halves identical. Adding 13 removes that repeat. [See the three maps](symmetry.png).
+
+The [harmonic argument](harmonics.md) proves that early repeats become rare when the primes with nonsquare products stay fixed and the square components grow. It also gives a sufficient condition for a full-length example when both sides grow. The general common-width question remains open.
+
 ## Proven cases
 
 * **Every product of powers of 3, 5, 7, 11 and 13.** The [proof through 13](overlap.md) allows any of these primes to be absent. The [earlier proof through 11](mixed-case.md) gives the circle argument. The extension groups components together and checks [2,049 finite cases](overlap_cases.csv).
@@ -70,7 +76,7 @@ The remaining question is how to prove the necessary periods are attained withou
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. Run the checks with assertions enabled.
+Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. The symmetry census also needs g++ with C++17 and OpenMP. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -83,6 +89,10 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B overlap.py
     python3 -B overlap_audit.py
     python3 -B overlap_census.py
+    sha256sum -c symmetry-plan.sha256
+    OMP_NUM_THREADS=10 python3 -B symmetry.py
+    python3 -B symmetry_harmonics.py
+    python3 -B plot_symmetry.py
     python3 -B plot_families.py
     python3 -B plot_overlap.py
     sha256sum -c results.sha256

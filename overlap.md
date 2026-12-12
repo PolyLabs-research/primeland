@@ -95,4 +95,4 @@ At 1,155 the two exceptions have 36 entries. Remainder 962 repeats every 18 posi
 
 ![For product 1,112 at modulus 1,155 all three rows match. Two extensions modulo 15,015 give distinct rows and full periods of 216 and 252.](overlap.png)
 
-The theorem guarantees at least one full-length example per nonconstant choice. The stronger observation that **every** nonconstant list reaches full length at 15,015 is specific to that census. Whether other sets of primes force the same behaviour is open here.
+The theorem guarantees at least one full-length example per nonconstant choice. The stronger observation that **every** nonconstant list reaches full length at 15,015 is specific to that census. The [follow-up study](symmetry.md) tests other prime sets and derives conditions under which early repeats become rare.

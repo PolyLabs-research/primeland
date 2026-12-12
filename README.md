@@ -4,6 +4,10 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 **We now have a computer-assisted proof draft for every odd modulus.** The [counting formula](proof.md) gives the smallest row width that preserves every midpoint weight pattern when the product and stride are coprime to the modulus. The [general proof](closure/README.md) is open for review. It has not been externally peer reviewed or formally verified.
 
+## How much of the map must stay in memory?
+
+[Batching the jump tables](batches/README.md) and bounding the counts each worker can reach cut peak resident memory from **473.3 to 46.4 MiB** on the original trillion-position grid. The complete histogram was identical. The median time rose by 5.3% in that comparison. [See the measurements](batches/memory.png) or [try the counter](batches/README.md#try-it).
+
 ## Can gaps tell us where to jump?
 
 The last 15 change flags gave almost no improvement in guessing the next flag across 21 trillion starts. The longer prime cycle tells us exactly where changes are possible. [Grouping up to eight such sites](gaps/README.md) built complete histograms **3.03× faster** than the earlier run walk on nine fresh grids near ten billion positions, and **3.73× faster** in one trillion-position example. All bins matched full scans. [See the measured gaps and timings](gaps/gaps.png).
@@ -189,6 +193,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B affine/plot.py
     python3 -B gaps/run.py
     python3 -B gaps/plot.py
+    python3 -B batches/check.py
+    python3 -B batches/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py

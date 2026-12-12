@@ -1,0 +1,5 @@
+# Can we also bound the histogram workspace?
+
+Follow-up after seeing the first large trials. Most memory remaining with 16 groups comes from the full p-sized histogram arrays on each worker. Use the current minimum and maximum count and the number of possible changes before the next batch boundary to reserve just the reachable range, with padding for vector writes. Reduce at each boundary. Use 256 groups (1 MiB of shared entries) to amortise the extra reductions and reduce synchronisation.
+
+On the same four larger grids compare the original, the 256-group version retaining full worker arrays, and 256 groups with bounded arrays. Keep the same process isolation and rotation. Compare whole histograms with the previous scan. On two additional grids near a trillion from stretches/repeat.txt (ids 20 and 25 at different ratios) compare original and bounded in four alternating rounds. Require equality of the whole histogram with the original and separately check both tails against the earlier exhaustive scan. Save the new reference bins. Treat this as exploratory. Aim to halve resident memory without a time penalty above 5% on each extra case.

@@ -6,11 +6,11 @@ PolyLabs Research · 12 December 2026 · [Proof](proof.md) · [Study plan](plan.
 
 ## Proven cases
 
-* **The original maps and their powers.** The [mixed-case proof](mixed-case.md) establishes the smallest common width for every product of powers of 3, 5, 7 and 11. Any of the primes can be omitted. The proof combines an inequality with [180 finite checks](mixed_examples.csv).
+* **Every product of powers of 3, 5, 7, 11 and 13.** The [proof through 13](overlap.md) allows any of these primes to be absent. The [earlier proof through 11](mixed-case.md) gives the circle argument. The extension groups components together and checks [2,049 finite cases](overlap_cases.csv).
 * **Any odd prime power**, alone or multiplied by 3 or 9, is covered by the [basic proof](proof.md).
 * **Square product remainders.** For any odd modulus other than 3 or 9, at least one invertible square needs its entire list of surviving positions. The [circle proof](square-case.md) works for any number of prime factors. The [examples](square_examples.csv) give one such remainder for each applicable modulus in the study.
 
-For any fixed finite set of odd primes, the question for all their powers [reduces to finitely many cases](mixed-case.md). The two circle proofs use exact finite computations. These are research arguments, open to review.
+For any fixed finite set of odd primes, the question for all their powers [reduces to finitely many cases](mixed-case.md). The circle proofs use exact finite computations. These are research arguments, open to review.
 
 ## What repeats
 
@@ -60,11 +60,17 @@ The [plan](plan.md) fixed the counting rule and the test of whether its bound wa
 
 A common width preserves all the weight information once the pattern is known. It can be much larger than the width needed for one pattern. This study measures neither the information about the true position in new data nor the time needed to find it. A larger repeat alone gives no evidence of a better prediction.
 
-The remaining question is how to handle arbitrary combinations of square and nonsquare remainders without a new finite check for each set of primes. A useful next case is to add 13, whose nonsquare count of 6 shares factors with the counts at both 5 and 7.
+## Why 13 matters
+
+At 15,015, changing the square status of one prime at a time from the all-square case gives a common repeat of 30,240. Changing 5 and 13 together, then 7 and 13 together, brings it to **181,440**. The [worked example](overlap.md) explains when to group primes this way.
+
+We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
+
+The remaining question is how to prove the necessary periods are attained without a new finite check for each set of primes.
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or later. Only the plot needs NumPy and Matplotlib.
+Run from this directory with Python 3.10 or later. Only the plots need NumPy and Matplotlib. Run the checks with assertions enabled.
 
     sha256sum -c plan.sha256
     python3 -B periods.py
@@ -74,7 +80,11 @@ Run from this directory with Python 3.10 or later. Only the plot needs NumPy and
     python3 -B square_examples.py
     python3 -B mixed_check.py
     python3 -B mixed_audit.py
+    python3 -B overlap.py
+    python3 -B overlap_audit.py
+    python3 -B overlap_census.py
     python3 -B plot_families.py
+    python3 -B plot_overlap.py
     sha256sum -c results.sha256
 
-Use results.sha256 to check the saved files. Rendering the plot with different fonts or library versions may change its checksum.
+Use results.sha256 to check the saved files. Rendering the plots with different fonts or library versions may change their checksums.

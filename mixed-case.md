@@ -4,6 +4,8 @@
 
 **General reduction.** Fix any finite set of odd primes. The conjecture for *all* exponents on those primes reduces to finitely many cases. The number of cases depends on the primes. This leaves open a uniform proof for arbitrary primes.
 
+The [extension through 13](overlap.md) handles shared factors in the nonsquare counts and groups components to reduce the finite work.
+
 ## 1. The circle test for any number of repetitions
 
 Fix which components see the product N as a square and which see it as a nonsquare. Use the effective raw modulus, replacing each nonsquare prime power q^e by q. The extra powers only repeat the raw block, since the weight there depends on x modulo q. Assume at least one square component has varying weights. Write L for the product of the local survivor counts for this choice.

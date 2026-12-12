@@ -16,6 +16,10 @@ In the [fixed-component experiment](fixed.md), all 1,141 combinations had a full
 
 ## When do patterns repeat early?
 
+The [individual period study](individual/README.md) gives a classification for prime powers. For a nonconstant list at an odd prime power, a shorter repeat can occur only at p or p² with p ≡ 3 modulo 8. Every short product at p lifts to exactly one short product at p². [See why two colours can hide a difference](individual/halves.png).
+
+For composite moduli, we tested an exact rule using the positions of rare weights. It agreed with direct counting on 108,555 lists through effective modulus 1,001. In one [large example](individual/README.md#4-a-single-intervening-midpoint-can-suffice), a single midpoint certifies a period of 250,026,000,100 without building the list.
+
 [The symmetry study](symmetry.md) covers 6,431,524 lists. Keeping the product at 278, the map at 55 uses its whole list. Adding 7 makes the two halves identical. Adding 13 removes that repeat. [See the three maps](symmetry.png).
 
 The [harmonic argument](harmonics.md) proves that early repeats become rare when the primes with nonsquare products stay fixed and the square components grow. It also gives a sufficient condition for a full-length example when both sides grow.
@@ -82,7 +86,7 @@ At 15,015, changing the square status of one prime at a time from the all-square
 
 We also checked all 5,760 invertible remainders at 15,015. Every one of the 5,400 nonconstant lists needs its full length. Two lists had repeated early at 1,155. [See what happened to their patterns](overlap.md#how-often-does-a-shorter-repeat-occur).
 
-One question remains about individual lists. Can we predict which products give a shorter repeat before constructing the list? The [eight retries](closure/retries.csv) show where reducing the weights to two colours can hide a difference.
+Storing the shortest individual repeats saved 0.089% of the nonconstant entries in the [exhaustive composite panel](individual/panels.csv). The next question is when the cost of querying a few ranks beats a direct scan, including the work of building and ordering the local sets.
 
 ## Reproduce
 
@@ -110,6 +114,8 @@ Run from this directory with Python 3.10 or later. Only the plots need NumPy and
     python3 -B tightening_check.py
     OMP_NUM_THREADS=12 python3 -B closure/run.py
     python3 -B closure/plot.py
+    python3 -B individual/run.py
+    python3 -B individual/plot.py
     python3 -B plot_rank.py
     python3 -B plot_symmetry.py
     python3 -B plot_families.py
